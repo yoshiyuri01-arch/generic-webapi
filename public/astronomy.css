@@ -1,0 +1,53 @@
+.astronomy-app { max-width: 920px; }
+.astronomy-header { min-height: 176px; }
+.astronomy-header .menu-return { display: inline-block; margin-top: 11px; }
+.catalog-card { padding: 34px; }
+.catalog-intro { color: #aeb5d7; margin-bottom: 22px; }
+.search-label { display: block; color: #d9ddf5; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.space-card .object-search { display: block; width: 100%; padding: 13px 15px; font-size: 16px; }
+.filter-list { display: flex; flex-wrap: wrap; gap: 9px; margin: 17px 0 13px; }
+.filter-chip {
+    color: #cdd2ee;
+    background: #20264d;
+    border: 1px solid #3c446f;
+    border-radius: 999px;
+    padding: 8px 15px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.filter-chip:hover { border-color: #9298dc; }
+.filter-chip.is-active { color: #171735; background: #ffe08a; border-color: #ffe08a; font-weight: 700; }
+.filter-chip:focus-visible { outline: 3px solid #b8bdff; outline-offset: 3px; }
+.result-count { color: #aeb5d7; font-size: 13px; margin: 6px 0 13px; }
+.object-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.object-card {
+    min-height: 170px;
+    padding: 17px;
+    background: rgba(32, 38, 77, .72);
+    border: 1px solid #343d68;
+    border-radius: 11px;
+}
+.object-card[hidden] { display: none !important; }
+.object-type { color: #ffe08a; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.object-card h3 { color: #fff; font-size: 18px; margin: 5px 0 7px; }
+.object-card p { color: #bdc3e2; font-size: 13px; line-height: 1.75; }
+.empty-message { color: #c5c9e9; text-align: center; padding: 30px 12px 12px; }
+.empty-message[hidden] { display: none; }
+.astronomy-app .space-footer { margin-top: 22px; }
+
+@media (max-width: 780px) {
+    .object-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .astronomy-header { min-height: 150px; }
+    .catalog-card { padding: 25px 21px; }
+    .object-grid { grid-template-columns: 1fr; }
+    .object-card { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-chip { transition: none; }
+}

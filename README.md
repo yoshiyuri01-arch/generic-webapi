@@ -114,13 +114,13 @@ Format: JSON array
 
 ## Example Applications
 
-### 1. IT Certification Quiz (Included)
+### 1. Space Quiz (Included)
 
 **Files:**
-- `prompt.md` - Defines IT quiz generation logic
-- `public/quiz.html` - Quiz interface
+- `prompt.md` - Defines space and astronomy quiz generation logic
+- `public/quiz.html` - AI-generated quiz interface
 
-**Usage:** Generate IT certification practice questions
+**Usage:** Generate questions about astronomy, planets, stars, galaxies, and space exploration
 
 ### 2. Translation App (Example)
 
@@ -178,9 +178,10 @@ generic-webapi/
 ├── package.json       # Dependencies
 ├── .env.example       # Environment variables template
 ├── public/            # Static files
-│   ├── quiz.html     # IT quiz application
-│   ├── style.css     # Styles
-│   └── quiz.css      # Quiz-specific styles
+│   ├── quiz.html     # AI-generated space quiz application
+│   ├── quiz.css      # Quiz-specific styles
+│   ├── space.css     # Space quiz theme
+│   └── style.css     # Shared styles
 └── README.md         # This file
 ```
 

@@ -3,22 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Quiz Generator</title>
+    <title>宇宙クイズ</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="quiz.css">
+    <link rel="stylesheet" href="space.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>ITパスポート対策クイズ</h1>
-        </div>
+    <main class="container space-app">
+        <header class="header space-header">
+            <div>
+                <p class="eyebrow">SPACE EXPLORER</p>
+                <h1><span aria-hidden="true">✦</span> 宇宙クイズ</h1>
+                <p class="header-caption">星や惑星、宇宙のふしぎを探検しよう</p>
+                <nav class="quiz-navigation" aria-label="宇宙メニュー">
+                    <a class="menu-return" href="/">← メニューに戻る</a>
+                    <a class="guide-link" href="astronomy.html">🔭 天体・星座・惑星を調べる <span aria-hidden="true">→</span></a>
+                </nav>
+            </div>
+            <div class="planet-art" aria-hidden="true">🪐</div>
+        </header>
 
-        <div class="quiz-container">
+        <section class="quiz-container space-card" aria-label="宇宙クイズ">
             <!-- クイズ設定画面 -->
             <div class="quiz-setup" id="quizSetup">
+                <p class="section-kicker">MISSION BRIEFING</p>
+                <h2>今日のミッション</h2>
+                <p class="intro-copy">出題数を選んで、宇宙の知識を試してみましょう。</p>
+
                 <div class="form-group">
                     <label for="quizTitle">クイズのタイトル:</label>
-                    <input type="text" id="quizTitle" placeholder="例: ITパスポート対策クイズ" value="ITパスポート対策クイズ">
+                    <input type="text" id="quizTitle" placeholder="例: 太陽系クイズ" value="宇宙クイズ">
                 </div>
                 
                 <div class="form-row">
@@ -28,9 +42,10 @@
                     </div>
                     
                     <div class="form-group">
-                        <button class="btn" onclick="generateQuiz()">クイズを生成</button>
+                        <button class="btn space-btn" onclick="generateQuiz()">宇宙クイズを生成 <span aria-hidden="true">→</span></button>
                     </div>
                 </div>
+                <p class="setup-note">問題ごとに正解を確認しながら進めます。</p>
             </div>
 
             <!-- クイズ実行画面 -->
@@ -44,21 +59,24 @@
                 
                 <div class="answer-feedback" id="answerFeedback"></div>
                 
-                <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">次の問題</button>
-                <button class="btn" id="finishBtn" onclick="showResults()" style="display: none;">結果を見る</button>
+                <button class="btn space-btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">次の問題 <span aria-hidden="true">→</span></button>
+                <button class="btn space-btn" id="finishBtn" onclick="showResults()" style="display: none;">結果を見る <span aria-hidden="true">✦</span></button>
             </div>
 
             <!-- 結果画面 -->
             <div class="quiz-results" id="quizResults">
-                <h2>クイズ結果</h2>
+                <div class="result-icon" aria-hidden="true">🌠</div>
+                <p class="section-kicker">MISSION COMPLETE</p>
+                <h2>ミッション完了！</h2>
                 <div class="score" id="finalScore"></div>
-                <button class="btn" onclick="restartQuiz()">新しいクイズを作成</button>
+                <button class="btn space-btn" onclick="restartQuiz()">もう一度挑戦する <span aria-hidden="true">↻</span></button>
             </div>
-        </div>
+        </section>
 
-        <div class="status" id="status">Ready</div>
-        <div class="loading" id="loading">クイズを生成中...</div>
-    </div>
+        <div class="status" id="status">出発準備完了</div>
+        <div class="loading" id="loading">宇宙クイズを生成中...</div>
+        <footer class="space-footer"><span aria-hidden="true">✧</span> YOUR JOURNEY THROUGH THE UNIVERSE <span aria-hidden="true">✧</span></footer>
+    </main>
 
     <script>
         let quizData = [];
@@ -75,8 +93,7 @@
         // ステータス更新
         function updateStatus() {
             const statusEl = document.getElementById('status');
-            statusEl.textContent = 'Ready to generate ITパスポート quiz';
-            statusEl.style.color = '#28a745';
+            statusEl.textContent = '宇宙への出発準備完了';
         }
 
         // クイズ生成
@@ -195,12 +212,20 @@
 
             const feedback = document.getElementById('answerFeedback');
             feedback.style.display = 'block';
+            const resultLabel = document.createElement('strong');
             if (isCorrect) {
                 feedback.className = 'answer-feedback correct';
-                feedback.textContent = '正解！';
+                resultLabel.textContent = '正解！';
             } else {
                 feedback.className = 'answer-feedback incorrect';
-                feedback.textContent = `不正解。正解は「${question.selections[correctAnswer]}」です。`;
+                resultLabel.textContent = `不正解。正解は「${question.selections[correctAnswer]}」です。`;
+            }
+            feedback.replaceChildren(resultLabel);
+
+            if (question.explanation) {
+                const explanation = document.createElement('span');
+                explanation.textContent = question.explanation;
+                feedback.appendChild(explanation);
             }
 
             if (currentQuestionIndex < quizData.length - 1) {

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10142d">
+    <title>天体・星ガイド | 宇宙探検</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="space.css">
+    <link rel="stylesheet" href="astronomy.css">
+</head>
+<body>
+    <main class="container space-app astronomy-app">
+        <header class="header space-header astronomy-header">
+            <div>
+                <p class="eyebrow">OBJECT CATALOG</p>
+                <h1><span aria-hidden="true">✦</span> 天体・星座ガイド</h1>
+                <p class="header-caption">惑星や星座を探して、宇宙のことをもっと知ろう。</p>
+                <a class="menu-return" href="/">← メニューに戻る</a>
+            </div>
+            <div class="planet-art" aria-hidden="true">🪐</div>
+        </header>
+
+        <section class="space-card catalog-card" aria-labelledby="catalogTitle">
+            <p class="section-kicker">LEARN ABOUT THE UNIVERSE</p>
+            <h2 id="catalogTitle">何を調べますか？</h2>
+            <p class="catalog-intro">名前やキーワードで検索できます。分類を選ぶと、見たい天体や星座だけに絞れます。</p>
+
+            <label class="search-label" for="objectSearch">天体・星座を検索</label>
+            <input class="object-search" id="objectSearch" type="search" placeholder="例：火星、オリオン座、リング" autocomplete="off">
+
+            <div class="filter-list" role="group" aria-label="表示する分類">
+                <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">すべて</button>
+                <button class="filter-chip" type="button" data-filter="planet" aria-pressed="false">惑星</button>
+                <button class="filter-chip" type="button" data-filter="constellation" aria-pressed="false">星座</button>
+                <button class="filter-chip" type="button" data-filter="moon" aria-pressed="false">衛星</button>
+                <button class="filter-chip" type="button" data-filter="star" aria-pressed="false">恒星</button>
+                <button class="filter-chip" type="button" data-filter="galaxy" aria-pressed="false">銀河</button>
+            </div>
+
+            <p class="result-count" id="resultCount" aria-live="polite">18件の天体・星座を表示</p>
+            <div class="object-grid" id="objectGrid">
+                <article class="object-card" data-category="star" data-search="太陽 たいよう 恒星 star 太陽系 光 8分20秒">
+                    <span class="object-type">恒星</span>
+                    <h3>太陽</h3>
+                    <p>太陽系の中心にある恒星です。太陽の光が地球に届くまで、約8分20秒かかります。</p>
+                </article>
+                <article class="object-card" data-category="planet" data-search="水星 すいせい 惑星 mercury 太陽 公転 88日">
+                    <span class="object-type">惑星</span>
+                    <h3>水星</h3>
+                    <p>太陽に最も近い惑星です。太陽のまわりを約88日で一周します。</p>
+                </article>
+                <article class="object-card" data-category="planet" data-search="金星 きんせい 惑星 venus 大気 二酸化炭素 表面温度">
+                    <span class="object-type">惑星</span>
+                    <h3>金星</h3>
+                    <p>厚い二酸化炭素の大気におおわれ、表面は太陽系の惑星で最も高温です。</p>
+                </article>
+                <article class="object-card" data-category="planet" data-search="地球 ちきゅう 惑星 earth 水 月 生命">
+                    <span class="object-type">惑星</span>
+                    <h3>地球</h3>
+                    <p>表面に液体の水が豊富にあり、私たちが知るかぎり生命が暮らす唯一の惑星です。</p>
+                </article>
+                <article class="object-card" data-category="planet" data-search="火星 かせい 惑星 mars 赤い オリンポス山">
+                    <span class="object-type">惑星</span>
+                    <h3>火星</h3>
+                    <p>表面の酸化鉄が赤く見える惑星です。太陽系最大級の火山、オリンポス山があります。</p>
+                </article>
+                <article class="object-card" data-category="planet" data-search="木星 もくせい 惑星 jupiter 最大 大赤斑 ガス">
+                    <span class="object-type">惑星</span>
+                    <h3>木星</h3>
+                    <p>太陽系で最も大きな惑星です。大赤斑と呼ばれる巨大な嵐が観測されています。</p>
+                </article>
+                <article class="object-card" data-category="planet" data-search="土星 どせい 惑星 saturn 輪 リング 氷 岩石">
+                    <span class="object-type">惑星</span>
+                    <h3>土星</h3>
+                    <p>氷や岩石の小さな粒からできた、美しい環を持つ惑星です。</p>
+                </article>
+                <article class="object-card" data-category="planet" data-search="天王星 てんのうせい 惑星 uranus 横倒し 自転 メタン">
+                    <span class="object-type">惑星</span>
+                    <h3>天王星</h3>
+                    <p>自転軸が大きく傾いていて、横倒しに近い姿勢で太陽のまわりを回っています。</p>
+                </article>
+                <article class="object-card" data-category="planet" data-search="海王星 かいおうせい 惑星 neptune 最も遠い 風">
+                    <span class="object-type">惑星</span>
+                    <h3>海王星</h3>
+                    <p>太陽から最も遠い惑星です。大気には太陽系で最速級の風が吹いています。</p>
+                </article>
+                <article class="object-card" data-category="moon" data-search="月 つき 衛星 moon 地球 クレーター 満ち欠け">
+                    <span class="object-type">衛星</span>
+                    <h3>月</h3>
+                    <p>地球のまわりを回る衛星です。満ち欠けは、太陽に照らされた月を地球から見る角度で変わります。</p>
+                </article>
+                <article class="object-card" data-category="star" data-search="シリウス 恒星 star sirius 夜空 最も明るい おおいぬ座">
+                    <span class="object-type">恒星</span>
+                    <h3>シリウス</h3>
+                    <p>地球から見た夜空で最も明るく見える恒星です。シリウスBという伴星と連星を作っています。</p>
+                </article>
+                <article class="object-card" data-category="star" data-search="北極星 ほっきょくせい 恒星 star polaris 北 天の北極 こぐま座">
+                    <span class="object-type">恒星</span>
+                    <h3>北極星</h3>
+                    <p>天の北極に近い位置に見えるため、北の方角を知る目印として使われてきました。</p>
+                </article>
+                <article class="object-card" data-category="galaxy" data-search="アンドロメダ銀河 あんどろめだ 銀河 galaxy 天の川 250万光年">
+                    <span class="object-type">銀河</span>
+                    <h3>アンドロメダ銀河</h3>
+                    <p>天の川銀河の近くにある大きな銀河で、約250万光年先にあります。</p>
+                </article>
+                <article class="object-card" data-category="constellation" data-search="オリオン座 おりおんざ 星座 constellation 冬 三つ星 ベテルギウス リゲル">
+                    <span class="object-type">星座</span>
+                    <h3>オリオン座</h3>
+                    <p>冬の夜空で見つけやすい星座です。中央に並ぶ三つ星が目印で、赤いベテルギウスや青白いリゲルがあります。</p>
+                </article>
+                <article class="object-card" data-category="constellation" data-search="おおぐま座 おおぐまざ 星座 constellation 北斗七星 北極星 春">
+                    <span class="object-type">星座</span>
+                    <h3>おおぐま座</h3>
+                    <p>北の空に見える大きな星座です。北斗七星は、おおぐま座の一部にあたります。</p>
+                </article>
+                <article class="object-card" data-category="constellation" data-search="カシオペヤ座 カシオペア座 星座 constellation 北 W 字 秋 北極星">
+                    <span class="object-type">星座</span>
+                    <h3>カシオペヤ座</h3>
+                    <p>五つの明るい星がW字形に並ぶ星座です。北の空にあり、北極星を探す目印にもなります。</p>
+                </article>
+                <article class="object-card" data-category="constellation" data-search="さそり座 さそりざ 星座 constellation 夏 アンタレス 赤い星">
+                    <span class="object-type">星座</span>
+                    <h3>さそり座</h3>
+                    <p>夏の夜空に見える星座です。赤く輝くアンタレスは、さそりの心臓にあたる星として知られます。</p>
+                </article>
+                <article class="object-card" data-category="constellation" data-search="はくちょう座 はくちょうざ 星座 constellation 夏 デネブ 十字">
+                    <span class="object-type">星座</span>
+                    <h3>はくちょう座</h3>
+                    <p>夏の夜空で天の川に沿って見える星座です。十字形に並ぶ星々と、尾にあたるデネブが目印です。</p>
+                </article>
+            </div>
+            <p class="empty-message" id="emptyMessage" hidden>見つかりませんでした。別の言葉で検索してみてください。</p>
+        </section>
+
+        <footer class="space-footer"><span aria-hidden="true">✧</span> KEEP LOOKING UP <span aria-hidden="true">✧</span></footer>
+    </main>
+
+    <script>
+        const searchInput = document.getElementById('objectSearch');
+        const filterButtons = Array.from(document.querySelectorAll('.filter-chip'));
+        const objectCards = Array.from(document.querySelectorAll('.object-card'));
+        const resultCount = document.getElementById('resultCount');
+        const emptyMessage = document.getElementById('emptyMessage');
+        let activeFilter = 'all';
+
+        function updateCatalog() {
+            const query = searchInput.value.trim().toLocaleLowerCase('ja');
+            let visibleCount = 0;
+
+            objectCards.forEach(card => {
+                const matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
+                const searchableText = `${card.dataset.search} ${card.textContent}`.toLocaleLowerCase('ja');
+                const matchesSearch = !query || searchableText.includes(query);
+                const isVisible = matchesFilter && matchesSearch;
+                card.hidden = !isVisible;
+                if (isVisible) visibleCount++;
+            });
+
+            resultCount.textContent = `${visibleCount}件を表示`;
+            emptyMessage.hidden = visibleCount !== 0;
+        }
+
+        searchInput.addEventListener('input', updateCatalog);
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                activeFilter = button.dataset.filter;
+                filterButtons.forEach(item => {
+                    const isActive = item === button;
+                    item.classList.toggle('is-active', isActive);
+                    item.setAttribute('aria-pressed', String(isActive));
+                });
+                updateCatalog();
+            });
+        });
+    </script>
+</body>
+</html>

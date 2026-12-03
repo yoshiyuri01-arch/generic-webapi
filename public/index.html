@@ -3,42 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>アプリ一覧</title>
-    <style>
-        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #333; }
-        h1 { font-size: 1.4rem; }
-        ul { list-style: none; padding: 0; }
-        li { padding: 12px 0; border-bottom: 1px solid #eee; }
-        a { font-size: 1.1rem; text-decoration: none; color: #0366d6; }
-    </style>
+    <meta name="theme-color" content="#10142d">
+    <title>宇宙探検メニュー</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="space.css">
+    <link rel="stylesheet" href="menu.css">
 </head>
 <body>
-    <h1>アプリ一覧</h1>
-    <ul id="appList"></ul>
+    <main class="container space-app menu-app">
+        <header class="header space-header menu-header">
+            <div>
+                <p class="eyebrow">YOUR SPACE FIELD GUIDE</p>
+                <h1><span aria-hidden="true">✦</span> 宇宙を知る、楽しむ</h1>
+                <p class="header-caption">気になる天体を調べたり、クイズで宇宙の知識に挑戦しよう。</p>
+            </div>
+            <div class="planet-art" aria-hidden="true">🔭</div>
+        </header>
 
-    <script>
-        // サーバーから .html ファイルの一覧を取得してリンクを表示する
-        async function loadPages() {
-            const response = await fetch('/api/pages');
-            const files = await response.json();
+        <section class="menu-intro" aria-labelledby="menuTitle">
+            <p class="section-kicker">CHOOSE YOUR MISSION</p>
+            <h2 id="menuTitle">どこから探検する？</h2>
+            <p>知りたいことに合わせて、探検を始めましょう。</p>
+        </section>
 
-            const list = document.getElementById('appList');
-            if (files.length === 0) {
-                list.innerHTML = '<li>public/ に .html ファイルがありません。</li>';
-                return;
-            }
+        <nav class="menu-grid" aria-label="メインメニュー">
+            <a class="menu-card guide-card" href="astronomy.html">
+                <span class="menu-card-icon" aria-hidden="true">🔭</span>
+                <span class="menu-card-label">LEARN &amp; DISCOVER</span>
+                <h3>天体・星座・惑星を調べる</h3>
+                <p>太陽系の惑星や月、夜空の星座、遠くの銀河について調べてみよう。</p>
+                <span class="menu-card-action">天体ガイドを開く <span aria-hidden="true">→</span></span>
+            </a>
 
-            files.forEach(name => {
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.href = name;
-                a.textContent = name;
-                li.appendChild(a);
-                list.appendChild(li);
-            });
-        }
+            <a class="menu-card quiz-card" href="quiz.html">
+                <span class="menu-card-icon" aria-hidden="true">🌠</span>
+                <span class="menu-card-label">SPACE QUIZ</span>
+                <h3>宇宙クイズに挑戦</h3>
+                <p>惑星や恒星、銀河のふしぎに答えて、宇宙の知識を試そう。</p>
+                <span class="menu-card-action">クイズを始める <span aria-hidden="true">→</span></span>
+            </a>
+        </nav>
 
-        loadPages();
-    </script>
+        <footer class="space-footer"><span aria-hidden="true">✧</span> THE UNIVERSE IS WAITING <span aria-hidden="true">✧</span></footer>
+    </main>
 </body>
 </html>
