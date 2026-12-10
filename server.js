@@ -1,17 +1,27 @@
 const express = require('express');
 const fs = require('fs');
+const path = require('path');
 // API Key などの環境変数は .env.local から読み込む
-require('dotenv').config({ path: '.env.local' });
+require('dotenv').config({ path: path.join(__dirname, '.env.local') });
 
 const app = express();
 const PORT = process.env.PORT || 8080;
 
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // ===== 設定 =====
-// 利用するLLMプロバイダを選択します（'openai' または 'gemini'）
-const PROVIDER = 'openai';
+// LLM_PROVIDER が未指定なら、有効なキーが片方だけ設定されている場合にそのプロバイダを使う。
+// 両方設定されている場合は OpenAI を使う。
+function isConfiguredApiKey(value) {
+    const key = typeof value === 'string' ? value.trim() : '';
+    return Boolean(key) && !/^(your[_-]|sk-x+$|x+$|placeholder)/i.test(key);
+}
+
+const requestedProvider = (process.env.LLM_PROVIDER || '').trim().toLowerCase();
+const hasOpenAIKey = isConfiguredApiKey(process.env.OPENAI_API_KEY);
+const hasGeminiKey = isConfiguredApiKey(process.env.GEMINI_API_KEY);
+const PROVIDER = requestedProvider || (hasGeminiKey && !hasOpenAIKey ? 'gemini' : 'openai');
 
 // プロバイダごとに利用するモデル
 const MODELS = {
@@ -22,7 +32,7 @@ const MODEL = MODELS[PROVIDER];
 
 let promptTemplate;
 try {
-    promptTemplate = fs.readFileSync('prompt.md', 'utf8');
+    promptTemplate = fs.readFileSync(path.join(__dirname, 'prompt.md'), 'utf8');
 } catch (error) {
     console.error('Error reading prompt.md:', error);
     process.exit(1);
@@ -33,7 +43,7 @@ const GEMINI_API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/mo
 
 // public/ 内の .html 一覧を返す（index.html がこの一覧を使ってリンクを表示する）
 app.get('/api/pages', (req, res) => {
-    const files = fs.readdirSync('public')
+    const files = fs.readdirSync(path.join(__dirname, 'public'))
         .filter(name => name.endsWith('.html') && name !== 'index.html');
     res.json(files);
 });
@@ -66,7 +76,7 @@ app.post('/api/', async (req, res) => {
         } else if (PROVIDER === 'gemini') {
             result = await callGemini(finalPrompt);
         } else {
-            return res.status(400).json({ error: 'Invalid provider configuration' });
+            return res.status(400).json({ error: 'LLM_PROVIDER は openai または gemini に設定してください。' });
         }
 
         res.json({
@@ -75,9 +85,11 @@ app.post('/api/', async (req, res) => {
         });
 
     } catch (error) {
-        // 詳細はサーバーログにのみ出力し、クライアントには汎用メッセージを返す
-        console.error('API Error:', error);
-        res.status(500).json({ error: 'Failed to generate content. Please try again.' });
+        // APIキーやプロバイダの応答内容は返さず、次に確認する項目を案内する
+        console.error('API Error:', error.message);
+        res.status(error.statusCode || 500).json({
+            error: error.publicMessage || 'クイズを生成できませんでした。サーバーログを確認してください。',
+        });
     }
 });
 
@@ -91,10 +103,7 @@ function fillTemplate(template, variables) {
 }
 
 async function callOpenAI(prompt) {
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) {
-        throw new Error('OPENAI_API_KEY environment variable is not set');
-    }
+    const apiKey = requireApiKey('OPENAI_API_KEY');
 
     const response = await fetch(OPENAI_API_ENDPOINT, {
         method: 'POST',
@@ -113,20 +122,20 @@ async function callOpenAI(prompt) {
     });
 
     if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error?.message || 'OpenAI API error');
+        const error = await response.json().catch(() => ({}));
+        throw createProviderError(response.status, error.error?.message);
     }
 
     const data = await response.json();
-    const responseText = data.choices[0].message.content;
+    const responseText = data.choices?.[0]?.message?.content;
+    if (typeof responseText !== 'string' || !responseText.trim()) {
+        throw createResponseError('OpenAI returned an empty response');
+    }
     return extractArray(responseText);
 }
 
 async function callGemini(prompt) {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-        throw new Error('GEMINI_API_KEY environment variable is not set');
-    }
+    const apiKey = requireApiKey('GEMINI_API_KEY');
 
     const response = await fetch(`${GEMINI_API_BASE_URL}${MODEL}:generateContent?key=${apiKey}`, {
         method: 'POST',
@@ -148,13 +157,50 @@ async function callGemini(prompt) {
     });
 
     if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error?.message || 'Gemini API error');
+        const error = await response.json().catch(() => ({}));
+        throw createProviderError(response.status, error.error?.message);
     }
 
     const data = await response.json();
-    const responseText = data.candidates[0].content.parts[0].text;
+    const responseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (typeof responseText !== 'string' || !responseText.trim()) {
+        throw createResponseError('Gemini returned an empty response');
+    }
     return extractArray(responseText);
+}
+
+function requireApiKey(name) {
+    const value = process.env[name];
+    if (!isConfiguredApiKey(value)) {
+        const error = new Error(`${name} is missing or is still a placeholder`);
+        error.statusCode = 503;
+        error.publicMessage = `サーバーに ${name} が設定されていません。.env.local に実際のAPIキーを設定してサーバーを再起動してください。`;
+        throw error;
+    }
+    return value.trim();
+}
+
+function createProviderError(status, detail) {
+    const error = new Error(detail || `LLM provider returned HTTP ${status}`);
+    error.statusCode = status >= 500 ? 502 : status;
+
+    if (status === 401 || status === 403) {
+        error.publicMessage = 'APIキーが無効か、選択したサービスで利用できません。.env.local のキーと LLM_PROVIDER の設定を確認してください。';
+    } else if (status === 429) {
+        error.publicMessage = 'APIの利用上限または利用枠に達しました。APIサービスの利用状況・支払い設定を確認してください。';
+    } else if (status >= 500) {
+        error.publicMessage = 'AIサービス側でエラーが発生しました。少し待ってからもう一度お試しください。';
+    } else {
+        error.publicMessage = `AIサービスへのリクエストが拒否されました (HTTP ${status})。サーバーログを確認してください。`;
+    }
+    return error;
+}
+
+function createResponseError(message) {
+    const error = new Error(message);
+    error.statusCode = 502;
+    error.publicMessage = 'AIから有効なクイズデータが返されませんでした。もう一度お試しください。';
+    return error;
 }
 
 // LLM が返した JSON 文字列をパースし、最初に見つかった配列を取り出す
@@ -163,17 +209,21 @@ function extractArray(responseText) {
     try {
         parsedData = JSON.parse(responseText);
     } catch (parseError) {
-        throw new Error('Failed to parse LLM response: ' + parseError.message);
+        throw createResponseError('Failed to parse LLM response: ' + parseError.message);
+    }
+
+    if (!parsedData || typeof parsedData !== 'object' || Array.isArray(parsedData)) {
+        throw createResponseError('LLM response is not a JSON object');
     }
 
     const arrayData = Object.values(parsedData).find(Array.isArray);
     if (!arrayData) {
-        throw new Error('No array found in the LLM response object.');
+        throw createResponseError('No array found in the LLM response object.');
     }
     return arrayData;
 }
 
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
     console.log(`Config: ${PROVIDER} - ${MODEL}`);
 });

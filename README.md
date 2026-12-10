@@ -29,9 +29,11 @@ cp .env.example .env.local
 Edit `.env.local`:
 ```env
 # For OpenAI (default)
+LLM_PROVIDER=openai
 OPENAI_API_KEY=your_openai_api_key_here
 
 # For Gemini (if switching)
+LLM_PROVIDER=gemini
 GEMINI_API_KEY=your_gemini_api_key_here
 
 PORT=8080
@@ -41,17 +43,7 @@ PORT=8080
 
 ### 3. Configure LLM Provider
 
-Edit the `PROVIDER` constant near the top of `server.js`:
-
-```javascript
-// For OpenAI (default) -> gpt-6-luna
-const PROVIDER = 'openai';
-
-// For Gemini -> gemini-4-hydrogen
-// const PROVIDER = 'gemini';
-```
-
-The model is selected automatically from the `MODELS` map based on `PROVIDER`.
+Set `LLM_PROVIDER` in `.env.local` to `openai` or `gemini`, and add the matching API key. If only one real provider key is set and `LLM_PROVIDER` is omitted, the server selects that provider automatically.
 
 ### 4. Start Server
 
@@ -197,6 +189,7 @@ No server code changes required!
 
 | Variable | Description | Required |
 |----------|-------------|----------|
+| `LLM_PROVIDER` | `openai` or `gemini` (defaults to OpenAI) | No |
 | `GEMINI_API_KEY` | Google Gemini API key | Yes (if using Gemini) |
 | `OPENAI_API_KEY` | OpenAI API key | Yes (if using OpenAI) |
 | `PORT` | Server port | No (default: 8080) |
@@ -205,27 +198,21 @@ No server code changes required!
 
 ### Switch to OpenAI (default)
 
-1. Edit `server.js`:
-```javascript
-const PROVIDER = 'openai';
-```
-
-2. Set OpenAI API key in `.env.local`:
+Set the provider and OpenAI API key in `.env.local`:
 ```env
+LLM_PROVIDER=openai
 OPENAI_API_KEY=your_key_here
 ```
 
 ### Switch to Gemini
 
-1. Edit `server.js`:
-```javascript
-const PROVIDER = 'gemini';
-```
-
-2. Set Gemini API key in `.env.local`:
+Set the provider and Gemini API key in `.env.local`:
 ```env
+LLM_PROVIDER=gemini
 GEMINI_API_KEY=your_key_here
 ```
+
+The quiz page does not accept API keys in the browser. Put the key in the `.env.local` file beside `server.js`, then restart the server. If both provider keys are set, `LLM_PROVIDER` selects which one to use.
 
 ## Development
 

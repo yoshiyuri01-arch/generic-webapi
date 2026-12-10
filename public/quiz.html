@@ -99,10 +99,10 @@
         // クイズ生成
         async function generateQuiz() {
             const title = document.getElementById('quizTitle').value.trim();
-            const count = parseInt(document.getElementById('questionCount').value);
+            const count = Number(document.getElementById('questionCount').value);
 
-            if (!title || count < 1) {
-                alert('すべての項目を正しく入力してください');
+            if (!title || !Number.isInteger(count) || count < 1 || count > 20) {
+                alert('タイトルと、1〜20の整数の問題数を入力してください。');
                 return;
             }
 
@@ -121,8 +121,8 @@
                 });
 
                 if (!response.ok) {
-                    const error = await response.json();
-                    throw new Error(error.error || 'API error');
+                    const error = await response.json().catch(() => ({}));
+                    throw new Error(error.error || `サーバーエラー (HTTP ${response.status})`);
                 }
 
                 const data = await response.json();
